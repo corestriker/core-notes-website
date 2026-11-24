@@ -19,6 +19,9 @@ const rasterSizes = "(min-width: 880px) 270px, (min-width: 720px) 30vw, 45vw";
 
 // Werkstatt-Log: neueste Einträge oben. Nur echte Daten!
 const log: { datum: string; text: string }[] = [
+  { datum: "2026-11-23", text: "Neues Garn bestellt. Das gebügelte hält nicht." },
+  { datum: "2026-11-18", text: "Zwanzig neue Bücher, die ersten in Orange." },
+  { datum: "2026-11-09", text: "Karton in vier festen Farben bestellt: Orange, Hellgrau, Blau, Grün." },
   { datum: "2026-10-19", text: "Fünf Farben fertig, erste Fotos." },
   { datum: "2026-10-18", text: "Beschnittgerät und einen Eckenrunder fürs ganze Buch bestellt." },
   { datum: "2026-10-15", text: "Die ersten Prototypen sind genäht." },
@@ -60,8 +63,10 @@ const datum = (iso: string) => new Date(iso).toLocaleDateString("de-DE", { day: 
             <dl class="daten">
               <div><dt>Format</dt><dd>knapp A6 – gefalzt 105 × 148 mm, dann ein paar Millimeter beschnitten</dd></div>
               <div><dt>Umfang</dt><dd>48 Seiten</dd></div>
-              <div><dt>Innen</dt><dd>Punktraster 4 mm, weißes Papier mit 120 g/m²</dd></div>
-              <div><dt>Umschlag</dt><dd>Farbkarton mit 300 g/m², wechselnde Farben</dd></div>
+              <div><dt>Innen</dt><dd>weißes Papier mit 120 g/m²</dd></div>
+              <div><dt>Varianten</dt><dd>punktiert (Punktraster 4 mm), liniert, Reisetagebuch für bis zu 3 Wochen</dd></div>
+              <div><dt>Umschlag</dt><dd>Farbkarton mit 300 g/m²</dd></div>
+              <div><dt>Farben</dt><dd>Orange, Hellgrau, Blau, Grün – das Reisetagebuch gibt's in Blau</dd></div>
               <div><dt>Bindung</dt><dd>von Hand genäht, gewachstes Garn</dd></div>
               <div><dt>Ecken</dt><dd>abgerundet</dd></div>
               <div><dt>Rückseite</dt><dd>mit Chargennummer</dd></div>
@@ -133,8 +138,8 @@ const datum = (iso: string) => new Date(iso).toLocaleDateString("de-DE", { day: 
             <li><p><b>Stechen.</b> Löcher mit der Ahle, durch eine selbstgebaute Schablone aus Karton. Damit sie immer an der gleichen Stelle sitzen.</p></li>
             <li>
               <p>
-                <b>Garn wachsen.</b> Stickgarn, selbst gewachst mit einer Kerze, damit es weniger franst. Ganz zufrieden bin ich
-                damit noch nicht. Aber Stickgarn gibt's in sehr vielen Farben – so kann ich am Rücken Akzente setzen.
+                <b>Garn wachsen.</b> Stickgarn, selbst gewachst mit einer Kerze, damit es weniger franst. Ein bisschen fransig sah es
+                trotzdem aus, also hab ich das Wachs eingebügelt. Danach hielt das Garn nicht mehr. Jetzt ist neues Garn bestellt.
               </p>
             </li>
             <li><p><b>Nähen.</b> Von der Mitte nach außen, wieder zurück, in der Mitte festknoten.</p></li>
@@ -147,7 +152,7 @@ const datum = (iso: string) => new Date(iso).toLocaleDateString("de-DE", { day: 
               </p>
             </li>
             <li><p><b>Ecken runden.</b> Mit dem Eckenrunder, ebenfalls das ganze Buch auf einmal.</p></li>
-            <li><p><b>Nummerieren.</b> Die Chargennummer auf der Rückseite. Von Hand oder per Drucker? Noch offen. Leider hab ich eine Handschrift wie ein Arzt.</p></li>
+            <li><p><b>Nummerieren.</b> Die Chargennummer auf der Rückseite, von Hand. Leider hab ich eine Handschrift wie ein Arzt.</p></li>
             <li><p><b>Pressen.</b> Mit Klammern und einer 10-kg-Kettlebell, die zufällig schon da war.</p></li>
           </ol>
         </div>
