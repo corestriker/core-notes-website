@@ -11,12 +11,15 @@ interface Props {
   /** Erstes Foto der Seite sofort laden, alle anderen erst beim Scrollen. */
   sofort?: boolean;
   sizes?: string;
+  /** Doppelt breite Kachel in der Galerie (für Querformate). */
+  breit?: boolean;
 }
 
-const { bild, alt, text, lage = "gerade", klebeband = false, sofort = false, sizes = "(min-width: 880px) 480px, 92vw" } = Astro.props;
+const { bild, alt, text, lage = "gerade", klebeband = false, sofort = false, sizes = "(min-width: 880px) 480px, 92vw", breit = false } = Astro.props;
 ---
 
-<figure class:list={["foto", lage, { klebeband }]}>
+<figure class:list={["foto", lage, { klebeband, breit }]}>
+  <a class="vergroessern" href={bild.src} data-text={text} title="Foto groß ansehen">
   <Picture
     src={bild}
     alt={alt}
@@ -27,5 +30,6 @@ const { bild, alt, text, lage = "gerade", klebeband = false, sofort = false, siz
     fetchpriority={sofort ? "high" : "auto"}
     decoding="async"
   />
+  </a>
   {text && <figcaption>{text}</figcaption>}
 </figure>

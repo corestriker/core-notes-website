@@ -13,6 +13,7 @@ import stechen from "../assets/fotos/stechen.jpg";
 import naehen from "../assets/fotos/naehen.jpg";
 import beschnitt from "../assets/fotos/beschnitt.jpg";
 import ecken from "../assets/fotos/ecken.jpg";
+import banderole from "../assets/fotos/banderole.jpg";
 import farben from "../assets/fotos/farben.jpg";
 import liniert from "../assets/fotos/liniert.jpg";
 import reiseUmschlag from "../assets/fotos/reise-umschlag.jpg";
@@ -21,6 +22,7 @@ import reiseTag from "../assets/fotos/reise-tag.jpg";
 
 const mail = "hallo@core-notes.de";
 const rasterSizes = "(min-width: 880px) 270px, (min-width: 720px) 30vw, 45vw";
+const breitSizes = "(min-width: 880px) 560px, (min-width: 720px) 62vw, 92vw";
 
 // Werkstatt-Log: neueste Einträge oben. Nur echte Daten!
 const log: { datum: string; text: string }[] = [
@@ -43,7 +45,7 @@ const datum = (iso: string) => new Date(iso).toLocaleDateString("de-DE", { day: 
   <header class="wrap kopf">
     <div class="leiste"><span>Bald erhältlich</span><span>Handgemacht in Deutschland</span></div>
     <h1>c0re<br />NOTES</h1>
-    <div class="leiste"><span>Taschennotizbuch · knapp A6</span><span>48 Seiten</span></div>
+    <div class="leiste"><span>Taschennotizbuch · ca. A6 (105 × 148 mm)</span><span>48 Seiten</span></div>
     <p class="einleitung">
       Handgemachte Notizbücher. Noch sind es Prototypen, aber es geht bald los. Wenn du gerade eins in der Hand hältst, gehörst du zu den Ersten.
     </p>
@@ -52,7 +54,7 @@ const datum = (iso: string) => new Date(iso).toLocaleDateString("de-DE", { day: 
   <main>
     <div class="wrap">
       <div class="collage">
-        <Foto bild={faecher} alt="Notizbücher in vielen Farben, im Bogen aufgefächert auf einer Schneidematte" text="Farbe für Farbe aus dem Kartonblock" lage="links" klebeband sofort />
+        <Foto bild={faecher} alt="Notizbücher in vielen Farben, im Bogen aufgefächert auf einer Schneidematte" text="Den ganzen Kartonblock durchprobiert: Welche Farbe passt zum Druck? (Die gibt's auch zu kaufen.)" lage="links" klebeband sofort />
         <Foto bild={ruecken} alt="Nahaufnahme eines blauen Notizbuchs mit genähtem Rücken" text="von Hand genäht" lage="rechts" klebeband />
       </div>
 
@@ -66,7 +68,7 @@ const datum = (iso: string) => new Date(iso).toLocaleDateString("de-DE", { day: 
             <p>Ein kleines Notizbuch für die Tasche. Kleines Buch, wenig Platz – also nur der Kern.</p>
             <p>(Stimmt natürlich nicht. Man kann alles reinschreiben.)</p>
             <dl class="daten">
-              <div><dt>Format</dt><dd>knapp A6 – gefalzt 105 × 148 mm, dann ein paar Millimeter beschnitten</dd></div>
+              <div><dt>Format</dt><dd>ca. A6 – gefalzt 105 × 148 mm, dann ein paar Millimeter beschnitten</dd></div>
               <div><dt>Umfang</dt><dd>48 Seiten</dd></div>
               <div><dt>Innen</dt><dd>weißes Papier mit 120 g/m²</dd></div>
               <div><dt>Varianten</dt><dd>punktiert (Punktraster 4 mm), liniert, Reisetagebuch für bis zu 3 Wochen</dd></div>
@@ -82,17 +84,16 @@ const datum = (iso: string) => new Date(iso).toLocaleDateString("de-DE", { day: 
           </div>
           <div class="spalten-bilder">
             <Foto bild={innen} alt="Aufgeschlagene, genähte Seiten mit Punktraster" text="innen: Punktraster, 4 mm" lage="rechts" />
-            <Foto bild={rueckseite} alt="Orange Rückseite mit der handgeschriebenen Nummer 04P-001 und dem Hinweis Handgemacht in Deutschland" text="hinten: Nr. 04P-001, von Hand" />
           </div>
         </div>
-        <div class="spalten unten">
-          <Foto bild={farben} alt="Vier Kartonbögen aufgefächert: Hellgrau, Grün, Blau und Orange" text="aktuell: Hellgrau, Grün, Blau, Orange" lage="links" klebeband />
-          <Foto bild={reiseTag} alt="Doppelseite des Reisetagebuchs für einen Tag, mit Feldern für Datum, Wetter, Highlight und Skizzen" text="Reisetagebuch: eine Doppelseite pro Tag" lage="rechts" />
-        </div>
-        <div class="fotoraster">
-          <Foto bild={liniert} alt="Aufgeschlagenes liniertes Notizbuch" text="liniert" lage="links" sizes={rasterSizes} />
-          <Foto bild={reiseUmschlag} alt="Blaues Reisetagebuch, Vorderseite" text="das Reisetagebuch, in Blau" sizes={rasterSizes} />
-          <Foto bild={reiseRoute} alt="Erste Seite des Reisetagebuchs mit Feldern für Reise, Zeitraum, Mitreisende und Route" text="vorne: die Route" lage="rechts" sizes={rasterSizes} />
+        <div class="galerie">
+          <Foto bild={farben} alt="Vier Kartonbögen aufgefächert: Hellgrau, Grün, Blau und Orange" text="Die aktuellen Farben der Bücher: Hellgrau, Grün, Blau, Orange" lage="links" klebeband breit sizes={breitSizes} />
+          <Foto bild={rueckseite} alt="Orange Rückseite mit der handgeschriebenen Nummer 04P-001 und dem Hinweis Handgemacht in Deutschland" text="hinten: Nr. 04P-001, von Hand" lage="rechts" sizes={rasterSizes} />
+          <Foto bild={liniert} alt="Aufgeschlagenes liniertes Notizbuch" text="liniert" sizes={rasterSizes} />
+          <Foto bild={reiseUmschlag} alt="Blaues Reisetagebuch, Vorderseite" text="das Reisetagebuch, in Blau" lage="links" sizes={rasterSizes} />
+          <Foto bild={reiseRoute} alt="Erste Seite des Reisetagebuchs mit Feldern für Reise, Zeitraum, Mitreisende und Route" text="vorne: die Route" sizes={rasterSizes} />
+          <Foto bild={reiseTag} alt="Doppelseite des Reisetagebuchs für einen Tag, mit Feldern für Datum, Wetter, Highlight und Skizzen" text="Reisetagebuch: eine Doppelseite pro Tag" lage="rechts" breit sizes={breitSizes} />
+          <Foto bild={banderole} alt="Oranges Notizbuch mit weißer Banderole" text="mit Banderole" lage="links" sizes={rasterSizes} />
         </div>
       </section>
 
@@ -206,7 +207,7 @@ const datum = (iso: string) => new Date(iso).toLocaleDateString("de-DE", { day: 
 
     <section class="kontakt" aria-labelledby="kontakt">
       <div class="wrap">
-        <h2 id="kontakt">Eins haben wollen?</h2>
+        <h2 id="kontakt">Möchtest du eins haben?</h2>
         <p>Zu kaufen gibt's noch nichts – aber bald. Wenn du trotzdem eins willst, eine Idee hast oder einfach Hallo sagen möchtest:</p>
         <a class="mail" href={`mailto:${mail}`}>{mail}</a>
         <p class="schluss">

@@ -32,6 +32,17 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+::selection {
+  background: var(--akzent, var(--gelb));
+  color: var(--tinte);
+}
+
 body {
   background-color: var(--papier);
   /* leichte Papierkörnung */
@@ -49,6 +60,13 @@ img {
 a {
   color: inherit;
   text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.15s, text-decoration-thickness 0.15s;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--akzent, currentColor);
 }
 
 a:focus-visible {
@@ -79,6 +97,8 @@ h2 mark {
   background: var(--akzent, var(--gelb));
   color: inherit;
   padding: 0 6px;
+  border-radius: 3px 6px 4px 7px;
+  box-decoration-break: clone;
 }
 
 p + p {
@@ -120,7 +140,25 @@ p + p {
   position: relative;
   background: var(--weiss);
   padding: 10px 10px 0;
-  box-shadow: 0 1px 2px #0003;
+  box-shadow: 0 1px 2px #0002, 0 6px 16px -8px #0003;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Beim Drüberfahren hebt sich das Foto leicht an und richtet sich gerade */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .foto:has(a.vergroessern):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px #0002, 0 12px 24px -10px #0004;
+  }
+
+  /* schiefe Fotos drehen sich nur halb zurück */
+  .foto.links:has(a.vergroessern):hover {
+    transform: rotate(-1deg) translateY(-2px);
+  }
+
+  .foto.rechts:has(a.vergroessern):hover {
+    transform: rotate(0.8deg) translateY(-2px);
+  }
 }
 
 .foto figcaption {
@@ -144,6 +182,7 @@ p + p {
   width: 90px;
   height: 26px;
   background: #f7f0c8cc;
+  box-shadow: 0 1px 1px #0000000d;
   transform: rotate(3deg);
 }
 
@@ -190,7 +229,7 @@ p + p {
 .schnitt {
   border: 0;
   border-top: 2px dashed var(--tinte);
-  margin: 52px 0;
+  margin: 60px 0;
   position: relative;
   overflow: visible;
 }
@@ -406,4 +445,178 @@ p + p {
 
 .schritte.ab-acht {
   counter-reset: schritt 7;
+}
+
+/* Fotos anklickbar: ohne JS öffnet der Link das Bild, mit JS die Bildansicht (public/lightbox.js) */
+.foto a.vergroessern {
+  display: block;
+  cursor: zoom-in;
+}
+
+/* Galerie: gleich große Kacheln, Querformate doppelt breit */
+.galerie {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 16px;
+  margin-top: 40px;
+  align-items: start;
+}
+
+.galerie > * {
+  min-width: 0;
+}
+
+.galerie .foto {
+  padding: 6px 6px 0;
+}
+
+.galerie .foto figcaption {
+  font-size: 13px;
+}
+
+.galerie img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.galerie .foto.breit {
+  grid-column: span 2;
+}
+
+.galerie .foto.breit img {
+  aspect-ratio: 3 / 2;
+}
+
+@media (min-width: 720px) {
+  .galerie {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px 28px;
+  }
+}
+
+/* Bildansicht (Lightbox) – gebaut von public/lightbox.js */
+html.bildansicht-offen {
+  overflow: hidden;
+}
+
+.bildansicht {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #161514f2;
+  color: #f2efe8;
+  overflow: hidden;
+}
+
+.bildansicht::backdrop {
+  background: transparent;
+}
+
+.bildansicht[open] {
+  display: grid;
+  place-items: center;
+  animation: bildansicht-ein 0.18s ease-out;
+}
+
+@keyframes bildansicht-ein {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.bildansicht figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 100%;
+  padding: 0 16px;
+}
+
+.bildansicht img {
+  display: block;
+  max-width: min(92vw, 1400px);
+  max-height: calc(100dvh - 140px);
+  width: auto;
+  height: auto;
+  background: var(--weiss);
+  padding: 8px;
+  box-shadow: 0 10px 40px #000a;
+}
+
+.bildansicht figcaption {
+  font-size: 14px;
+  text-align: center;
+  min-height: 1.4em;
+}
+
+.bildansicht figcaption .zaehler {
+  opacity: 0.6;
+  margin-left: 0.8em;
+}
+
+.bildansicht button {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff1f;
+  color: #f2efe8;
+  font: 26px/1 sans-serif;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.15s;
+}
+
+.bildansicht button:hover,
+.bildansicht button:focus-visible {
+  background: #ffffff40;
+}
+
+.bildansicht .schliessen {
+  top: 14px;
+  right: 14px;
+}
+
+.bildansicht .zurueck,
+.bildansicht .weiter {
+  top: calc(50% - 23px);
+}
+
+.bildansicht .zurueck {
+  left: 14px;
+}
+
+.bildansicht .weiter {
+  right: 14px;
+}
+
+/* Handy: Pfeile unten, damit sie das Bild nicht verdecken */
+@media (max-width: 719px) {
+  .bildansicht .zurueck,
+  .bildansicht .weiter {
+    top: auto;
+    bottom: 16px;
+  }
+
+  .bildansicht .zurueck {
+    left: calc(50% - 60px);
+  }
+
+  .bildansicht .weiter {
+    right: calc(50% - 60px);
+  }
+
+  .bildansicht img {
+    max-height: calc(100dvh - 170px);
+  }
 }

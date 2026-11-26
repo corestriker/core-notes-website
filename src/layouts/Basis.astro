@@ -14,7 +14,7 @@ interface Props {
 
 const {
   titel = "c0re NOTES – handgemachte Taschennotizbücher",
-  beschreibung = "c0re NOTES (core notes): handgemachte Taschennotizbücher, knapp A6, von Hand genäht, mit Punktraster. Bald erhältlich – hier gibt es einen ersten Blick in die Werkstatt.",
+  beschreibung = "c0re NOTES (core notes): handgemachte Taschennotizbücher, ca. A6, von Hand genäht, mit Punktraster. Bald erhältlich – hier gibt es einen ersten Blick in die Werkstatt.",
   indexieren = true,
 } = Astro.props;
 
@@ -33,11 +33,12 @@ const strukturiert = JSON.stringify({
   description: beschreibung,
 });
 
-// Kein JavaScript, keine externen Quellen: alles kommt von der eigenen Domain.
+// Keine externen Quellen: alles kommt von der eigenen Domain. JavaScript nur als eigene Datei (kein Inline).
 const csp = [
   "default-src 'none'",
   "img-src 'self' data:",
   "style-src 'self'",
+  "script-src 'self'",
   "font-src 'self'",
   "base-uri 'none'",
   "form-action 'none'",
@@ -75,5 +76,6 @@ const csp = [
   </head>
   <body>
     <slot />
+    <script is:inline src="/lightbox.js" defer></script>
   </body>
 </html>

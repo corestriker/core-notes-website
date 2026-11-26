@@ -1,10 +1,10 @@
 # core-notes.de
 
-Coming-soon-/Vorschau-Seite für **c0re NOTES** – handgemachte Notizbücher (knapp A6). Privates Hobbyprojekt, kein Shop.
+Coming-soon-/Vorschau-Seite für **c0re NOTES** – handgemachte Notizbücher (ca. A6). Privates Hobbyprojekt, kein Shop.
 Die Domain ist auf jedes Buch gedruckt: Die Seite muss immer erreichbar sein, URLs nie brechen.
 
 ## Technik
-- Astro (statisch), TypeScript, **kein clientseitiges JavaScript**. Hosting: GitHub Pages via `.github/workflows/deploy.yml`, Domain `core-notes.de` (`public/CNAME`).
+- Astro (statisch), TypeScript. Clientseitiges JavaScript ist erlaubt (Betreiber, 2026-11-26), aber sparsam und nur als eigene Datei unter `public/` (CSP `script-src 'self'`, kein Inline). Die Seite muss ohne JS benutzbar bleiben. Bisher: `public/lightbox.js` (Bildansicht für alle Fotos). Hosting: GitHub Pages via `.github/workflows/deploy.yml`, Domain `core-notes.de` (`public/CNAME`).
 - `.npmrc` erzwingt die öffentliche npm-Registry (global ist eine Firmen-Registry konfiguriert – die darf nie in `package-lock.json` landen).
 - CSP als Meta-Tag in `src/layouts/Basis.astro`: nur eigene Domain, keine Inline-Styles/-Skripte (`inlineStylesheets: "never"`). Keine externen Ressourcen, kein Tracking, keine Cookies – sonst muss die Datenschutzerklärung angepasst werden.
 - Impressum/Datenschutz-Angaben zentral in `src/data/betreiber.ts`. Der CI-Build bricht ab, solange dort Platzhalter stehen.
