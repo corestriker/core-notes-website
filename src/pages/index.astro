@@ -38,6 +38,9 @@ const log: { datum: string; text: string }[] = [
   { datum: "2026-10-02", text: "Erstes Notizbuch gekauft – und das Cover gleich personalisiert." },
 ];
 
+// Laufband unter dem Kopf
+const laufband = ["von Hand genäht", "48 Seiten", "120 g/m²", "ca. A6", "punktiert · liniert · Reisetagebuch", "Ecken gerundet", "Handgemacht in Deutschland"];
+
 const datum = (iso: string) => new Date(iso).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
 ---
 
@@ -50,6 +53,12 @@ const datum = (iso: string) => new Date(iso).toLocaleDateString("de-DE", { day: 
       Handgemachte Notizbücher. Noch sind es Prototypen, aber es geht bald los. Wenn du gerade eins in der Hand hältst, gehörst du zu den Ersten.
     </p>
   </header>
+
+  <div class="laufband" aria-hidden="true">
+    <div class="laufband-spur">
+      {[0, 1].map(() => laufband.map((wort) => <span>{wort}</span>))}
+    </div>
+  </div>
 
   <main>
     <div class="wrap">

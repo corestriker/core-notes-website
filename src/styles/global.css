@@ -685,3 +685,47 @@ html.bildansicht-offen {
 .muster.gruen {
   background: var(--karton-gruen);
 }
+
+/* Laufband unter dem Kopf: dunkler Streifen, leicht schief wie aufgeklebt */
+.laufband {
+  background: var(--matte);
+  color: var(--papier);
+  overflow: hidden;
+  transform: rotate(-1deg);
+  margin: 18px -10px 6px;
+  box-shadow: 0 2px 6px #0002;
+}
+
+.laufband-spur {
+  display: flex;
+  width: max-content;
+  padding: 9px 0;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.laufband-spur span {
+  padding: 0 18px;
+}
+
+.laufband-spur span::after {
+  content: "✂";
+  margin-left: 36px;
+  color: var(--gelb);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .laufband-spur {
+    animation: laufen 45s linear infinite;
+  }
+
+  .laufband:hover .laufband-spur {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes laufen {
+  to {
+    transform: translateX(-50%);
+  }
+}
