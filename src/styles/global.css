@@ -38,6 +38,12 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Schiefe Elemente (Laufband, Buch) dürfen nie seitlich scrollen lassen */
+html,
+body {
+  overflow-x: clip;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -728,4 +734,143 @@ html.bildansicht-offen {
   to {
     transform: translateX(-50%);
   }
+}
+
+/* Notizbuch zum Aufklappen im Kopf (Klick: public/buch.js, Hover: nur CSS) */
+.kopf-titel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.buch {
+  --b: clamp(78px, 22vw, 150px);
+  --umschlag: var(--karton-orange);
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin-right: calc(var(--b) * 0.1);
+}
+
+.buch[data-farbe="hellgrau"] { --umschlag: var(--karton-hellgrau); }
+.buch[data-farbe="blau"] { --umschlag: var(--karton-blau); }
+.buch[data-farbe="gruen"] { --umschlag: var(--karton-gruen); }
+
+.buch-knopf {
+  position: relative;
+  width: var(--b);
+  aspect-ratio: 105 / 148;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 900px;
+  transform: rotate(4deg);
+  font: inherit;
+  color: var(--tinte);
+}
+
+.buch-knopf:focus-visible {
+  outline: 2px dashed var(--tinte);
+  outline-offset: 6px;
+}
+
+.buch-seite,
+.vorne,
+.hinten {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px 7px 7px 2px;
+}
+
+/* Innenseite: Punktraster wie im Buch */
+.buch-seite {
+  background:
+    radial-gradient(circle, #0004 0.8px, transparent 1.1px) calc(var(--b) * 0.04) calc(var(--b) * 0.04) / calc(var(--b) * 0.06) calc(var(--b) * 0.06),
+    var(--weiss);
+  box-shadow: 0 2px 8px #0003;
+}
+
+.buch-umschlag {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.vorne,
+.hinten {
+  backface-visibility: hidden;
+  background: var(--umschlag);
+  transition: background 0.3s;
+}
+
+.vorne {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--b) * 0.12) calc(var(--b) * 0.09) calc(var(--b) * 0.09);
+  text-align: left;
+  box-shadow: inset calc(var(--b) * 0.025) 0 0 #0000001f, 0 2px 8px #0003;
+}
+
+.buch-titel {
+  font-family: var(--schrift-titel);
+  font-weight: 600;
+  font-size: calc(var(--b) * 0.2);
+  line-height: 0.9;
+}
+
+.buch-unter {
+  font-family: var(--schrift-titel);
+  font-size: calc(var(--b) * 0.055);
+  line-height: 1.35;
+}
+
+.hinten {
+  transform: rotateY(180deg);
+  border-radius: 7px 2px 2px 7px;
+  filter: brightness(1.08);
+}
+
+.buch.offen .buch-umschlag {
+  transform: rotateY(-155deg);
+}
+
+@media (hover: hover) {
+  .buch-knopf:hover .buch-umschlag {
+    transform: rotateY(-155deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buch-umschlag {
+    transition: none;
+  }
+}
+
+/* Farbwahl unter dem Buch */
+.buch-farben {
+  display: flex;
+  gap: 8px;
+}
+
+.buch-farben .muster {
+  width: calc(var(--b) * 0.13 + 6px);
+  height: calc(var(--b) * 0.18 + 8px);
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.buch-farben .muster[aria-pressed="true"] {
+  outline: 2px solid var(--tinte);
+  outline-offset: 2px;
+}
+
+.buch-farben .muster:hover {
+  transform: translateY(-2px);
 }

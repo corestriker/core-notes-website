@@ -47,8 +47,28 @@ const datum = (iso: string) => new Date(iso).toLocaleDateString("de-DE", { day: 
 <Basis>
   <header class="wrap kopf">
     <div class="leiste"><span>Bald erhältlich</span><span>Handgemacht in Deutschland</span></div>
-    <h1>c0re<br />NOTES</h1>
-    <div class="leiste"><span>Taschennotizbuch · ca. A6 (105 × 148 mm)</span><span>48 Seiten</span></div>
+    <div class="kopf-titel">
+      <h1>c0re<br />NOTES</h1>
+      <div class="buch" data-farbe="orange">
+        <button type="button" class="buch-knopf" aria-label="Notizbuch aufklappen" aria-pressed="false">
+          <span class="buch-seite"></span>
+          <span class="buch-umschlag">
+            <span class="vorne">
+              <span class="buch-titel">c0re<br />NOTES</span>
+              <span class="buch-unter">Taschennotizbuch · 120 g/m²<br />48 Seiten</span>
+            </span>
+            <span class="hinten"></span>
+          </span>
+        </button>
+        <div class="buch-farben" role="group" aria-label="Umschlagfarbe wählen">
+          <button type="button" class="muster orange" data-farbe="orange" aria-label="Orange" aria-pressed="true"></button>
+          <button type="button" class="muster hellgrau" data-farbe="hellgrau" aria-label="Hellgrau" aria-pressed="false"></button>
+          <button type="button" class="muster blau" data-farbe="blau" aria-label="Blau" aria-pressed="false"></button>
+          <button type="button" class="muster gruen" data-farbe="gruen" aria-label="Grün" aria-pressed="false"></button>
+        </div>
+      </div>
+    </div>
+    <div class="leiste"><span>Taschennotizbuch · ca. A6 (105&nbsp;×&nbsp;148&nbsp;mm)</span><span class="nowrap">48&nbsp;Seiten</span></div>
     <p class="einleitung">
       Handgemachte Notizbücher. Noch sind es Prototypen, aber es geht bald los. Wenn du gerade eins in der Hand hältst, gehörst du zu den Ersten.
     </p>
