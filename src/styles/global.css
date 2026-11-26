@@ -238,9 +238,18 @@ p + p {
   }
 }
 
-/* Trenner als Naht: Stiche wie am Buchrücken. Beim Scrollen näht eine Nadel die Naht zu
-   (sticht bei jedem Stich runter und wieder hoch). Ohne Scroll-Animation (z. B. Firefox): fertige Naht, keine Nadel. */
+/* Trenner als Naht: Stiche wie am Buchrücken. Beim Scrollen näht eine Nadel die Naht zu.
+   Naht und Nadel hängen am selben Fortschritt --f (0 bis 1). Die Nadel sticht bei jedem Stich
+   durchs Papier: Was unter der Linie ist, wird abgeschnitten. Ohne Scroll-Animation (z. B. Firefox):
+   fertige Naht, keine Nadel. */
+@property --f {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
 .schnitt {
+  --stiche: 34;
   border: 0;
   height: 3px;
   margin: 60px 0;
@@ -248,11 +257,11 @@ p + p {
   overflow: visible;
   background-image: repeating-linear-gradient(90deg, var(--tinte) 0 14px, transparent 14px 24px);
   background-repeat: no-repeat;
-  background-size: 100% 100%;
+  background-size: calc(var(--f) * 100%) 100%;
   border-radius: 2px;
 }
 
-@supports (animation-timeline: view()) {
+@supports (animation-timeline: view()) and (transform: translateY(calc(sin(1deg) * 1px))) {
   @media (prefers-reduced-motion: no-preference) {
     .schnitt {
       animation: naehen linear both;
@@ -261,100 +270,31 @@ p + p {
     }
 
     .schnitt::after {
+      /* Eintauchtiefe: 0 = oben, 14px = im Papier; einmal pro Stich runter und hoch */
+      --tief: calc((1 - cos(var(--f) * var(--stiche) * 360deg)) / 2 * 14px);
       content: "";
       position: absolute;
-      top: -40px;
-      width: 12px;
-      height: 46px;
+      left: calc(var(--f) * 100%);
+      bottom: 1px;
+      width: 14px;
+      height: 64px;
       transform-origin: 50% 100%;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='46' viewBox='0 0 12 46'%3E%3Cdefs%3E%3ClinearGradient id='m' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23767b80'/%3E%3Cstop offset='.45' stop-color='%23e4e7ea'/%3E%3Cstop offset='1' stop-color='%238a8f94'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M6 46 L4.3 14 Q4 2 6 1 Q8 2 7.7 14 Z' fill='url(%23m)'/%3E%3Cellipse cx='6' cy='8' rx='.9' ry='3' fill='%23ecebe6'/%3E%3C/svg%3E") no-repeat center / contain;
+      transform: translateX(-50%) translateY(var(--tief)) rotate(-58deg);
+      /* der Teil „im Papier“ verschwindet (entlang der schrägen Nadel gemessen) */
+      clip-path: inset(0 0 calc(var(--tief) * 1.9) 0);
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='64' viewBox='0 0 14 64'%3E%3Cdefs%3E%3ClinearGradient id='m' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23555a5f'/%3E%3Cstop offset='.4' stop-color='%23f2f4f6'/%3E%3Cstop offset='.6' stop-color='%23b9bec3'/%3E%3Cstop offset='1' stop-color='%23606569'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M7 64 L5 18 Q4.6 2 7 1 Q9.4 2 9 18 Z' fill='url(%23m)' stroke='%23464a4e' stroke-width='.6'/%3E%3Cellipse cx='7' cy='9' rx='1' ry='3.6' fill='%23ecebe6' stroke='%23464a4e' stroke-width='.5'/%3E%3C/svg%3E") no-repeat center / contain;
       filter: drop-shadow(1px 2px 1px #0003);
-      animation: nadel linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 45%;
     }
   }
 }
 
 @keyframes naehen {
   from {
-    background-size: 0% 100%;
+    --f: 0;
   }
   to {
-    background-size: 100% 100%;
+    --f: 1;
   }
-}
-
-@keyframes nadel {
-  0.00% { left: 0.00%; transform: translate(-50%, -8px) rotate(18deg); }
-  1.47% { left: 1.47%; transform: translate(-50%, 6px) rotate(18deg); }
-  2.94% { left: 2.94%; transform: translate(-50%, -8px) rotate(18deg); }
-  4.41% { left: 4.41%; transform: translate(-50%, 6px) rotate(18deg); }
-  5.88% { left: 5.88%; transform: translate(-50%, -8px) rotate(18deg); }
-  7.35% { left: 7.35%; transform: translate(-50%, 6px) rotate(18deg); }
-  8.82% { left: 8.82%; transform: translate(-50%, -8px) rotate(18deg); }
-  10.29% { left: 10.29%; transform: translate(-50%, 6px) rotate(18deg); }
-  11.76% { left: 11.76%; transform: translate(-50%, -8px) rotate(18deg); }
-  13.24% { left: 13.24%; transform: translate(-50%, 6px) rotate(18deg); }
-  14.71% { left: 14.71%; transform: translate(-50%, -8px) rotate(18deg); }
-  16.18% { left: 16.18%; transform: translate(-50%, 6px) rotate(18deg); }
-  17.65% { left: 17.65%; transform: translate(-50%, -8px) rotate(18deg); }
-  19.12% { left: 19.12%; transform: translate(-50%, 6px) rotate(18deg); }
-  20.59% { left: 20.59%; transform: translate(-50%, -8px) rotate(18deg); }
-  22.06% { left: 22.06%; transform: translate(-50%, 6px) rotate(18deg); }
-  23.53% { left: 23.53%; transform: translate(-50%, -8px) rotate(18deg); }
-  25.00% { left: 25.00%; transform: translate(-50%, 6px) rotate(18deg); }
-  26.47% { left: 26.47%; transform: translate(-50%, -8px) rotate(18deg); }
-  27.94% { left: 27.94%; transform: translate(-50%, 6px) rotate(18deg); }
-  29.41% { left: 29.41%; transform: translate(-50%, -8px) rotate(18deg); }
-  30.88% { left: 30.88%; transform: translate(-50%, 6px) rotate(18deg); }
-  32.35% { left: 32.35%; transform: translate(-50%, -8px) rotate(18deg); }
-  33.82% { left: 33.82%; transform: translate(-50%, 6px) rotate(18deg); }
-  35.29% { left: 35.29%; transform: translate(-50%, -8px) rotate(18deg); }
-  36.76% { left: 36.76%; transform: translate(-50%, 6px) rotate(18deg); }
-  38.24% { left: 38.24%; transform: translate(-50%, -8px) rotate(18deg); }
-  39.71% { left: 39.71%; transform: translate(-50%, 6px) rotate(18deg); }
-  41.18% { left: 41.18%; transform: translate(-50%, -8px) rotate(18deg); }
-  42.65% { left: 42.65%; transform: translate(-50%, 6px) rotate(18deg); }
-  44.12% { left: 44.12%; transform: translate(-50%, -8px) rotate(18deg); }
-  45.59% { left: 45.59%; transform: translate(-50%, 6px) rotate(18deg); }
-  47.06% { left: 47.06%; transform: translate(-50%, -8px) rotate(18deg); }
-  48.53% { left: 48.53%; transform: translate(-50%, 6px) rotate(18deg); }
-  50.00% { left: 50.00%; transform: translate(-50%, -8px) rotate(18deg); }
-  51.47% { left: 51.47%; transform: translate(-50%, 6px) rotate(18deg); }
-  52.94% { left: 52.94%; transform: translate(-50%, -8px) rotate(18deg); }
-  54.41% { left: 54.41%; transform: translate(-50%, 6px) rotate(18deg); }
-  55.88% { left: 55.88%; transform: translate(-50%, -8px) rotate(18deg); }
-  57.35% { left: 57.35%; transform: translate(-50%, 6px) rotate(18deg); }
-  58.82% { left: 58.82%; transform: translate(-50%, -8px) rotate(18deg); }
-  60.29% { left: 60.29%; transform: translate(-50%, 6px) rotate(18deg); }
-  61.76% { left: 61.76%; transform: translate(-50%, -8px) rotate(18deg); }
-  63.24% { left: 63.24%; transform: translate(-50%, 6px) rotate(18deg); }
-  64.71% { left: 64.71%; transform: translate(-50%, -8px) rotate(18deg); }
-  66.18% { left: 66.18%; transform: translate(-50%, 6px) rotate(18deg); }
-  67.65% { left: 67.65%; transform: translate(-50%, -8px) rotate(18deg); }
-  69.12% { left: 69.12%; transform: translate(-50%, 6px) rotate(18deg); }
-  70.59% { left: 70.59%; transform: translate(-50%, -8px) rotate(18deg); }
-  72.06% { left: 72.06%; transform: translate(-50%, 6px) rotate(18deg); }
-  73.53% { left: 73.53%; transform: translate(-50%, -8px) rotate(18deg); }
-  75.00% { left: 75.00%; transform: translate(-50%, 6px) rotate(18deg); }
-  76.47% { left: 76.47%; transform: translate(-50%, -8px) rotate(18deg); }
-  77.94% { left: 77.94%; transform: translate(-50%, 6px) rotate(18deg); }
-  79.41% { left: 79.41%; transform: translate(-50%, -8px) rotate(18deg); }
-  80.88% { left: 80.88%; transform: translate(-50%, 6px) rotate(18deg); }
-  82.35% { left: 82.35%; transform: translate(-50%, -8px) rotate(18deg); }
-  83.82% { left: 83.82%; transform: translate(-50%, 6px) rotate(18deg); }
-  85.29% { left: 85.29%; transform: translate(-50%, -8px) rotate(18deg); }
-  86.76% { left: 86.76%; transform: translate(-50%, 6px) rotate(18deg); }
-  88.24% { left: 88.24%; transform: translate(-50%, -8px) rotate(18deg); }
-  89.71% { left: 89.71%; transform: translate(-50%, 6px) rotate(18deg); }
-  91.18% { left: 91.18%; transform: translate(-50%, -8px) rotate(18deg); }
-  92.65% { left: 92.65%; transform: translate(-50%, 6px) rotate(18deg); }
-  94.12% { left: 94.12%; transform: translate(-50%, -8px) rotate(18deg); }
-  95.59% { left: 95.59%; transform: translate(-50%, 6px) rotate(18deg); }
-  97.06% { left: 97.06%; transform: translate(-50%, -8px) rotate(18deg); }
-  98.53% { left: 98.53%; transform: translate(-50%, 6px) rotate(18deg); }
-  100.00% { left: 100.00%; transform: translate(-50%, -8px) rotate(18deg); }
 }
 
 /* Datenblatt */
