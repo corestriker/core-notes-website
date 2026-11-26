@@ -38,9 +38,6 @@ const log: { datum: string; text: string }[] = [
   { datum: "2026-10-02", text: "Erstes Notizbuch gekauft – und das Cover gleich personalisiert." },
 ];
 
-// Laufband unter dem Kopf
-const laufband = ["von Hand genäht", "48 Seiten", "120 g/m²", "ca. A6", "punktiert · liniert · Reisetagebuch", "Ecken gerundet", "Handgemacht in Deutschland"];
-
 const datum = (iso: string) => new Date(iso).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
 ---
 
@@ -54,8 +51,8 @@ const datum = (iso: string) => new Date(iso).toLocaleDateString("de-DE", { day: 
           <span class="buch-seite"></span>
           <span class="buch-umschlag">
             <span class="vorne">
-              <span class="buch-titel">c0re<br />NOTES</span>
-              <span class="buch-unter">Taschennotizbuch · 120 g/m²<br />48 Seiten</span>
+              <span class="buch-titel"><span class="buch-core">c0re</span><span class="buch-notes">NOTES</span></span>
+              <span class="buch-unter">Taschennotizbuch · 120 g/m²<br />48 Seiten · Punktraster 4 mm</span>
             </span>
             <span class="hinten"></span>
           </span>
@@ -74,16 +71,10 @@ const datum = (iso: string) => new Date(iso).toLocaleDateString("de-DE", { day: 
     </p>
   </header>
 
-  <div class="laufband" aria-hidden="true">
-    <div class="laufband-spur">
-      {[0, 1].map(() => laufband.map((wort) => <span>{wort}</span>))}
-    </div>
-  </div>
-
   <main>
     <div class="wrap">
       <div class="collage">
-        <Foto bild={faecher} alt="Notizbücher in vielen Farben, im Bogen aufgefächert auf einer Schneidematte" text="Den ganzen Kartonblock durchprobiert: Welche Farbe passt zum Druck? (Die gibt's auch zu kaufen.)" lage="links" klebeband sofort />
+        <Foto bild={faecher} alt="Notizbücher in vielen Farben, im Bogen aufgefächert auf einer Schneidematte" text="Den ganzen Kartonblock durchprobiert: Welche Farbe passt zum Druck?" lage="links" klebeband sofort />
         <Foto bild={ruecken} alt="Nahaufnahme eines blauen Notizbuchs mit genähtem Rücken" text="von Hand genäht" lage="rechts" klebeband />
       </div>
 

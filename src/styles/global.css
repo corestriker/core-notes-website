@@ -691,51 +691,6 @@ html.bildansicht-offen {
 .muster.gruen {
   background: var(--karton-gruen);
 }
-
-/* Laufband unter dem Kopf: dunkler Streifen, leicht schief wie aufgeklebt */
-.laufband {
-  background: var(--matte);
-  color: var(--papier);
-  overflow: hidden;
-  transform: rotate(-1deg);
-  margin: 18px -10px 6px;
-  box-shadow: 0 2px 6px #0002;
-}
-
-.laufband-spur {
-  display: flex;
-  width: max-content;
-  padding: 9px 0;
-  font-size: 15px;
-  white-space: nowrap;
-}
-
-.laufband-spur span {
-  padding: 0 18px;
-}
-
-.laufband-spur span::after {
-  content: "✂";
-  margin-left: 36px;
-  color: var(--gelb);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .laufband-spur {
-    animation: laufen 45s linear infinite;
-  }
-
-  .laufband:hover .laufband-spur {
-    animation-play-state: paused;
-  }
-}
-
-@keyframes laufen {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 /* Notizbuch zum Aufklappen im Kopf (Klick: public/buch.js, Hover: nur CSS) */
 .kopf-titel {
   display: flex;
@@ -810,23 +765,38 @@ html.bildansicht-offen {
 .vorne {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: calc(var(--b) * 0.12) calc(var(--b) * 0.09) calc(var(--b) * 0.09);
-  text-align: left;
+  align-items: center;
+  padding-top: calc(var(--b) * 0.2);
+  text-align: center;
+  color: #2b2b2b;
   box-shadow: inset calc(var(--b) * 0.025) 0 0 #0000001f, 0 2px 8px #0003;
 }
 
+/* Aufbau wie der echte Umschlag (vorlagen/dotted/umschlag.svg): zentriert, oberes Drittel */
 .buch-titel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   font-family: var(--schrift-titel);
   font-weight: 600;
-  font-size: calc(var(--b) * 0.2);
-  line-height: 0.9;
+  line-height: 0.95;
+}
+
+.buch-core {
+  font-size: calc(var(--b) * 0.15);
+  letter-spacing: 0.03em;
+}
+
+.buch-notes {
+  font-size: calc(var(--b) * 0.175);
+  letter-spacing: 0.05em;
 }
 
 .buch-unter {
+  margin-top: calc(var(--b) * 0.07);
   font-family: var(--schrift-titel);
-  font-size: calc(var(--b) * 0.055);
-  line-height: 1.35;
+  font-size: calc(var(--b) * 0.036);
+  line-height: 1.4;
 }
 
 .hinten {
