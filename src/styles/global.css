@@ -844,3 +844,21 @@ html.bildansicht-offen {
 .buch-farben .muster:hover {
   transform: translateY(-2px);
 }
+
+/* Liniert-Variante: Linien 6 mm (auf 148 mm Höhe) statt Punktraster, Untertitel wie auf dem echten Umschlag */
+.buch[data-innen="liniert"] .buch-seite {
+  background:
+    repeating-linear-gradient(transparent 0 calc(var(--b) * 0.057 - 1px), #0003 calc(var(--b) * 0.057 - 1px) calc(var(--b) * 0.057)) 0 calc(var(--b) * 0.1) / 100% 100% no-repeat,
+    var(--weiss);
+  background-clip: content-box, border-box;
+  padding: 0 calc(var(--b) * 0.08);
+}
+
+.buch .nur-liniert,
+.buch[data-innen="liniert"] .nur-punktiert {
+  display: none;
+}
+
+.buch[data-innen="liniert"] .nur-liniert {
+  display: inline;
+}

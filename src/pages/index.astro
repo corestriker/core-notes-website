@@ -46,22 +46,22 @@ const datum = (iso: string) => new Date(iso).toLocaleDateString("de-DE", { day: 
     <div class="leiste"><span>Bald erhältlich</span><span>Handgemacht in Deutschland</span></div>
     <div class="kopf-titel">
       <h1>c0re<br />NOTES</h1>
-      <div class="buch" data-farbe="orange">
+      <div class="buch" data-farbe="orange" data-innen="punktiert">
         <button type="button" class="buch-knopf" aria-label="Notizbuch aufklappen" aria-pressed="false">
           <span class="buch-seite"></span>
           <span class="buch-umschlag">
             <span class="vorne">
               <span class="buch-titel"><span class="buch-core">c0re</span><span class="buch-notes">NOTES</span></span>
-              <span class="buch-unter">Taschennotizbuch · 120 g/m²<br />48 Seiten · Punktraster 4 mm</span>
+              <span class="buch-unter">Taschennotizbuch · 120 g/m²<br /><span class="nur-punktiert">48 Seiten · Punktraster 4 mm</span><span class="nur-liniert">48 Seiten · Liniert 6 mm</span></span>
             </span>
             <span class="hinten"></span>
           </span>
         </button>
         <div class="buch-farben" role="group" aria-label="Umschlagfarbe wählen">
-          <button type="button" class="muster orange" data-farbe="orange" aria-label="Orange" aria-pressed="true"></button>
-          <button type="button" class="muster hellgrau" data-farbe="hellgrau" aria-label="Hellgrau" aria-pressed="false"></button>
-          <button type="button" class="muster blau" data-farbe="blau" aria-label="Blau" aria-pressed="false"></button>
-          <button type="button" class="muster gruen" data-farbe="gruen" aria-label="Grün" aria-pressed="false"></button>
+          <button type="button" class="muster orange" data-farbe="orange" data-innen="punktiert" aria-label="Orange, punktiert" aria-pressed="true"></button>
+          <button type="button" class="muster hellgrau" data-farbe="hellgrau" data-innen="liniert" aria-label="Hellgrau, liniert" aria-pressed="false"></button>
+          <button type="button" class="muster blau" data-farbe="blau" data-innen="punktiert" aria-label="Blau, punktiert" aria-pressed="false"></button>
+          <button type="button" class="muster gruen" data-farbe="gruen" data-innen="liniert" aria-label="Grün, liniert" aria-pressed="false"></button>
         </div>
       </div>
     </div>
