@@ -250,6 +250,8 @@ p + p {
 
 .schnitt {
   --stiche: 34;
+  /* Eintauchtiefe der Nadel: 0 = oben, 14px = im Papier; einmal pro Stich runter und hoch */
+  --tief: calc((1 - cos(var(--f) * var(--stiche) * 360deg)) / 2 * 14px);
   border: 0;
   height: 3px;
   margin: 60px 0;
@@ -257,7 +259,8 @@ p + p {
   overflow: visible;
   background-image: repeating-linear-gradient(90deg, var(--tinte) 0 14px, transparent 14px 24px);
   background-repeat: no-repeat;
-  background-size: calc(var(--f) * 100%) 100%;
+  /* Naht endet genau am Einstichpunkt der schrägen Nadel (tan 58° ≈ 1.6) */
+  background-size: max(0px, calc(var(--f) * 100% - var(--tief) * 1.6)) 100%;
   border-radius: 2px;
 }
 
@@ -270,8 +273,6 @@ p + p {
     }
 
     .schnitt::after {
-      /* Eintauchtiefe: 0 = oben, 14px = im Papier; einmal pro Stich runter und hoch */
-      --tief: calc((1 - cos(var(--f) * var(--stiche) * 360deg)) / 2 * 14px);
       content: "";
       position: absolute;
       left: calc(var(--f) * 100%);
