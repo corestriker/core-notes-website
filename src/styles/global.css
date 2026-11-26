@@ -11,6 +11,12 @@
   --limette: #b5d35a;
   --gruen: #74c25a;
 
+  /* Kartonfarben der Umschläge, aus dem Foto abgenommen (2026-11-26) */
+  --karton-orange: #eda21a;
+  --karton-hellgrau: #c4c6ba;
+  --karton-blau: #2c9ce0;
+  --karton-gruen: #6f9670;
+
   --schrift-titel: "Jost Variable", "Jost", sans-serif;
   --schrift-text: "Courier Prime", "Courier New", monospace;
 
@@ -226,23 +232,32 @@ p + p {
   }
 }
 
+/* Trenner als Naht: Stiche wie am Buchrücken, näht sich beim Scrollen zu */
 .schnitt {
   border: 0;
-  border-top: 2px dashed var(--tinte);
+  height: 3px;
   margin: 60px 0;
-  position: relative;
-  overflow: visible;
+  background: repeating-linear-gradient(90deg, var(--tinte) 0 14px, transparent 14px 24px);
+  border-radius: 2px;
 }
 
-.schnitt::before {
-  content: "✂";
-  position: absolute;
-  left: 0;
-  top: -16px;
-  background: var(--papier);
-  padding-right: 8px;
-  font-size: 20px;
-  line-height: 1.4;
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .schnitt {
+      animation: naehen linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+  }
+}
+
+@keyframes naehen {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 /* Datenblatt */
@@ -619,4 +634,54 @@ html.bildansicht-offen {
   .bildansicht img {
     max-height: calc(100dvh - 170px);
   }
+}
+
+/* Farbmuster im Datenblatt: kleine Umschläge in den echten Kartonfarben */
+.farbmuster {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.farbmuster li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.muster {
+  display: block;
+  width: 30px;
+  height: 42px;
+  border-radius: 2px 6px 6px 2px;
+  box-shadow: 0 1px 2px #0003, inset 2px 0 0 #0000001a;
+}
+
+.farbmuster li:nth-child(odd) .muster {
+  transform: rotate(-3deg);
+}
+
+.farbmuster li:nth-child(even) .muster {
+  transform: rotate(2deg);
+}
+
+.muster.orange {
+  background: var(--karton-orange);
+}
+
+.muster.hellgrau {
+  background: var(--karton-hellgrau);
+}
+
+.muster.blau {
+  background: var(--karton-blau);
+}
+
+.muster.gruen {
+  background: var(--karton-gruen);
 }

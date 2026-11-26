@@ -18,7 +18,7 @@ Die Domain ist auf jedes Buch gedruckt: Die Seite muss immer erreichbar sein, UR
 
 ## Inhalt & Ton
 - Texte sind O-Ton des Betreibers, nur redigiert. Keine Werbefloskeln, nichts dazuerfinden. Anrede: Du.
-- Gestaltung: „Werkbank/Zine“ – Jost (Coverschrift) für Titel, Courier Prime für Text, Fotos teils schief mit Klebeband, Schnittlinien als Trenner. Keine Handschrift, kein Stempel, kein Punktraster-Hintergrund.
+- Gestaltung: „Werkbank/Zine“ – Jost (Coverschrift) für Titel, Courier Prime für Text, Fotos teils schief mit Klebeband, Naht (Stiche) als Trenner, näht sich beim Scrollen zu. Keine Handschrift, kein Stempel, kein Punktraster-Hintergrund.
 - Werkstatt-Log (`log` in `index.astro`): nur echte, vom Betreiber genannte Daten. Neueste oben.
 - Nickname des Betreibers nicht auf der Seite nennen.
 
