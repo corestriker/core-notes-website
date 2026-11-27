@@ -296,6 +296,11 @@ p + p {
 @supports (animation-timeline: view()) {
   .schnitt.mit-nadel {
     animation: naehen linear both;
+  }
+
+  /* Eigene, spezifischere Regel: Beim Bauen würde der Minifier sonst animation-timeline
+     in die animation-Kurzform ziehen – die versteht kein Browser, die Naht stünde still. */
+  hr.schnitt.mit-nadel {
     animation-timeline: view();
     animation-range: entry 10% cover 45%;
   }
