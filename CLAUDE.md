@@ -1,6 +1,6 @@
 # core-notes.de
 
-Coming-soon-/Vorschau-Seite für **c0re NOTES** – handgemachte Notizbücher (ca. A6). Privates Hobbyprojekt, kein Shop.
+Coming-soon-/Vorschau-Seite für **c0re NOTES** – handgemachte Notizbücher (ca. A6). Nebengewerbe seit 2026-12-01 (offizieller Name „core NOTES“, Inhaber im Impressum), kein Shop.
 Die Domain ist auf jedes Buch gedruckt: Die Seite muss immer erreichbar sein, URLs nie brechen.
 
 ## Technik
