@@ -26,6 +26,8 @@ const breitSizes = "(min-width: 880px) 560px, (min-width: 720px) 62vw, 92vw";
 
 // Werkstatt-Log: neueste Einträge oben. Nur echte Daten!
 const log: { datum: string; text: string }[] = [
+  { datum: "2026-12-01", text: "Gewerbe angemeldet. Ab Januar gibt's die Bücher zu kaufen." },
+  { datum: "2026-12-01", text: "27 neue Bücher, die ersten mit Leinenzwirn." },
   { datum: "2026-11-23", text: "Neues Garn bestellt. Das gebügelte hält nicht." },
   { datum: "2026-11-18", text: "Zwanzig neue Bücher, die ersten in Orange." },
   { datum: "2026-11-09", text: "Karton in vier Farben bestellt: Orange, Hellgrau, Blau, Grün." },
@@ -43,7 +45,7 @@ const datum = (iso: string) => new Date(iso).toLocaleDateString("de-DE", { day: 
 
 <Basis>
   <header class="wrap kopf">
-    <div class="leiste"><span>Bald erhältlich</span><span>Handgemacht in Deutschland</span></div>
+    <div class="leiste"><span>Ab Januar erhältlich</span><span><mark>Handgemacht</mark> in Deutschland</span></div>
     <div class="kopf-titel">
       <h1>c0re<br />NOTES</h1>
       <div class="buch" data-farbe="orange" data-innen="punktiert">
@@ -65,9 +67,9 @@ const datum = (iso: string) => new Date(iso).toLocaleDateString("de-DE", { day: 
         </div>
       </div>
     </div>
-    <div class="leiste"><span>Taschennotizbuch · ca. A6 (105&nbsp;×&nbsp;148&nbsp;mm)</span><span class="nowrap">48&nbsp;Seiten</span></div>
+    <div class="leiste"><span>Taschennotizbuch · ca.&nbsp;A6 <span class="nowrap">(105&nbsp;×&nbsp;148&nbsp;mm)</span></span><span class="nowrap">48&nbsp;Seiten</span></div>
     <p class="einleitung">
-      Handgemachte Notizbücher. Noch sind es Prototypen, aber es geht bald los. Wenn du gerade eins in der Hand hältst, gehörst du zu den Ersten.
+      <mark>Handgemachte</mark> Notizbücher. Noch sind es Prototypen, aber es geht bald los. Wenn du gerade eins in der Hand hältst, gehörst du zu den Ersten.
     </p>
   </header>
 
@@ -107,7 +109,7 @@ const datum = (iso: string) => new Date(iso).toLocaleDateString("de-DE", { day: 
                 </dd>
               </div>
               <div><dt>Bindung</dt><dd>von Hand genäht, gewachstes Garn</dd></div>
-              <div><dt>Ecken</dt><dd>abgerundet</dd></div>
+              <div><dt>Ecken</dt><dd>abgerundet, Radius 10&nbsp;mm</dd></div>
               <div><dt>Rückseite</dt><dd>mit Chargennummer</dd></div>
             </dl>
             <p class="hinweis">
@@ -185,8 +187,8 @@ const datum = (iso: string) => new Date(iso).toLocaleDateString("de-DE", { day: 
             <li><p><b>Stechen.</b> Löcher mit der Ahle, durch eine selbstgebaute Schablone aus Karton. Damit sie immer an der gleichen Stelle sitzen.</p></li>
             <li>
               <p>
-                <b>Garn wachsen.</b> Stickgarn, selbst gewachst mit einer Kerze, damit es weniger franst. Ein bisschen fransig sah es
-                trotzdem aus, also hab ich das Wachs eingebügelt. Danach hielt das Garn nicht mehr. Jetzt ist neues Garn bestellt.
+                <b>Garn wachsen.</b> Erst Stickgarn, selbst gewachst mit einer Kerze. Es franste trotzdem, und als ich das Wachs
+                eingebügelt hab, hielt es nicht mehr. Jetzt nehme ich Leinenzwirn, selbst gewachst.
               </p>
             </li>
             <li><p><b>Nähen.</b> Von der Mitte nach außen, wieder zurück, in der Mitte festknoten.</p></li>
@@ -240,10 +242,10 @@ const datum = (iso: string) => new Date(iso).toLocaleDateString("de-DE", { day: 
     <section class="kontakt" aria-labelledby="kontakt">
       <div class="wrap">
         <h2 id="kontakt">Möchtest du eins haben?</h2>
-        <p>Zu kaufen gibt's noch nichts – aber bald. Wenn du trotzdem eins willst, eine Idee hast oder einfach Hallo sagen möchtest:</p>
+        <p>Zu kaufen gibt's noch nichts – aber ab Januar. Wenn du trotzdem eins willst, eine Idee hast oder einfach Hallo sagen möchtest:</p>
         <a class="mail" href={`mailto:${mail}`}>{mail}</a>
         <p class="schluss">
-          Ich journale selbst jeden Abend. Das bestärkt mich weiterzumachen – auch wenn ich am Ende der Einzige bin, der die vollschreibt.
+          Ich journale selbst jeden Abend. Das bestärkt mich weiterzumachen.
         </p>
       </div>
     </section>

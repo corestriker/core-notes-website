@@ -105,12 +105,19 @@ h2 {
   margin-bottom: 18px;
 }
 
-h2 mark {
+mark {
   background: var(--akzent, var(--gelb));
   color: inherit;
   padding: 0 6px;
   border-radius: 3px 6px 4px 7px;
   box-decoration-break: clone;
+}
+
+/* Textmarker außerhalb der Überschriften: fett, damit „Handgemacht“ heraussticht */
+.leiste mark,
+.einleitung mark {
+  font-weight: 700;
+  padding: 0 4px;
 }
 
 p + p {
@@ -138,7 +145,7 @@ p + p {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-size: 14px;
+  font-size: 17px;
 }
 
 .einleitung {
@@ -503,7 +510,7 @@ p + p {
 }
 
 .fotoraster .foto figcaption {
-  font-size: 13px;
+  font-size: 15px;
 }
 
 /* Rasterspalten dürfen schmaler werden als ihr Bild – sonst läuft die Seite auf dem Handy seitlich über. */
@@ -541,7 +548,7 @@ p + p {
 }
 
 .galerie .foto figcaption {
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .galerie img {
@@ -706,7 +713,7 @@ html.bildansicht-offen {
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .muster {
@@ -888,6 +895,11 @@ html.bildansicht-offen {
 .buch-farben .muster[aria-pressed="true"] {
   outline: 2px solid var(--tinte);
   outline-offset: 2px;
+}
+
+.buch-farben .muster:focus-visible {
+  outline: 2px dashed var(--tinte);
+  outline-offset: 5px;
 }
 
 .buch-farben .muster:hover {
