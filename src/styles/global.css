@@ -422,6 +422,23 @@ p + p {
   font-weight: 700;
 }
 
+.insta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  white-space: nowrap;
+}
+
+.insta-icon {
+  flex: none;
+}
+
+.kopf-insta {
+  margin-top: 14px;
+  font-weight: 700;
+  font-size: clamp(16px, 4vw, 19px);
+}
+
 .kontakt .schluss {
   margin-top: 40px;
   max-width: 34em;
