@@ -413,6 +413,15 @@ p + p {
   word-break: break-word;
 }
 
+.kontakt .insta {
+  margin-top: 14px;
+}
+
+.kontakt .insta a {
+  color: var(--gelb);
+  font-weight: 700;
+}
+
 .kontakt .schluss {
   margin-top: 40px;
   max-width: 34em;
