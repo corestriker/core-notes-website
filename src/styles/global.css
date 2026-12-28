@@ -480,6 +480,44 @@ p + p {
   font-size: 14px;
 }
 
+/* Muster-Widerrufsformular: wie ein Zettel zum Ausfüllen */
+.formular {
+  margin-top: 16px;
+  padding: 20px 22px 18px;
+  border: 2px solid var(--tinte);
+  background: var(--papier);
+}
+
+.formular .zeile {
+  margin: 0 0 18px;
+  padding-left: 1.2em;
+  text-indent: -1.2em;
+}
+
+.formular .zeile::before {
+  content: "– ";
+}
+
+.formular .feld::after {
+  content: "";
+  display: block;
+  height: 30px;
+  border-bottom: 1px dashed var(--tinte);
+}
+
+.formular .doppelt::after {
+  height: 60px;
+  background-image: linear-gradient(to right, var(--tinte) 50%, transparent 50%);
+  background-size: 6px 1px;
+  background-repeat: repeat-x;
+  background-position: 0 29px;
+}
+
+.formular .fussnote {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
 /* Akzentfarbe je Abschnitt – eine Umschlagfarbe pro Abschnitt */
 .akzent-mint {
   --akzent: var(--mint);

@@ -54,18 +54,18 @@ const anschrift = `${betreiber.firma}, Inhaber ${betreiber.name}, ${betreiber.st
 
     <h2 id="formular">Muster-Widerrufsformular</h2>
     <p>(Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses Formular aus und senden Sie es zurück.)</p>
-    <ul class="formular">
-      <li>An {anschrift}:</li>
-      <li>
+    <div class="formular">
+      <p class="zeile">An {anschrift}:</p>
+      <p class="zeile feld">
         Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (*)/die Erbringung
         der folgenden Dienstleistung (*)
-      </li>
-      <li>Bestellt am (*)/erhalten am (*)</li>
-      <li>Name des/der Verbraucher(s)</li>
-      <li>Anschrift des/der Verbraucher(s)</li>
-      <li>Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier)</li>
-      <li>Datum</li>
-    </ul>
-    <p>(*) Unzutreffendes streichen.</p>
+      </p>
+      <p class="zeile feld">Bestellt am (*)/erhalten am (*)</p>
+      <p class="zeile feld">Name des/der Verbraucher(s)</p>
+      <p class="zeile feld doppelt">Anschrift des/der Verbraucher(s)</p>
+      <p class="zeile feld">Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier)</p>
+      <p class="zeile feld">Datum</p>
+      <p class="fussnote">(*) Unzutreffendes streichen.</p>
+    </div>
   </main>
 </Basis>
